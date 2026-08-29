@@ -326,18 +326,10 @@ public:
 				pSymbols = m_pSymbols + nFirstOffset;
 				pSymbolsLast = pSymbols + nCount;
 
-				if (m_nPriority != 1)
-				{
-					if (nFirstOffset > 0x4DFF && nFirstOffset < 0x9FFF)
-						nPriority = (nCount > nSmallRangeLenCJK) ? m_nPriority : (m_nPriority + nSumPriority);
-					else
-						nPriority = (nCount > nSmallRangeLen) ? m_nPriority : (m_nPriority + nSumPriority);
-				}
+				if (nFirstOffset > 0x4DFF && nFirstOffset < 0x9FFF)
+					nPriority = (nCount > nSmallRangeLenCJK) ? m_nPriority : (m_nPriority + nSumPriority);
 				else
-				{
-					// for ASCW3 font we allow small range length
-					nPriority = m_nPriority;
-				}
+					nPriority = (nCount > nSmallRangeLen) ? m_nPriority : (m_nPriority + nSumPriority);
 
 				while (pSymbols < pSymbolsLast)
 				{
@@ -844,7 +836,6 @@ public:
 
 				#define SET_FONT_PRIORITY(fontName) mapFontsPriorityStandard.insert(std::pair<std::wstring, int>(fontName, nCurrentPriority++))
 
-				SET_FONT_PRIORITY(L"ASCW3");
 				SET_FONT_PRIORITY(L"Arial");
 				SET_FONT_PRIORITY(L"Times New Roman");
 				SET_FONT_PRIORITY(L"Tahoma");
